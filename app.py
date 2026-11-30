@@ -198,6 +198,10 @@ analyzer = SentimentIntensityAnalyzer()
 @app.route('/forgot_password', methods=['GET', 'POST'])
 def forgot_password():
     if request.method == 'POST':
+        if not app.config['MAIL_USERNAME'] or not app.config['MAIL_PASSWORD']:
+            flash("Password reset email is not configured. Set MAIL_USERNAME and MAIL_PASSWORD.", "error")
+            return redirect(url_for('forgot_password'))
+
         email = request.form['email']
         df = pd.read_excel(EXCEL_FILE)
         user = df[df['Email'] == email]
