@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sentiment Analysis Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        .result {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            text-align: left;
+            max-width: 600px;
+        }
+        .result p {
+            margin: 5px 0;
+        }
+        .btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>Sentiment Analysis Results</h1>
+    {% for item in analysis %}
+        <div class="result">
+            <p><strong>Comment:</strong> {{ item.comment }}</p>
+            <p><strong>Sentiment:</strong> {{ item.result }}</p>
+            <p><strong>Score:</strong> {{ item.score }}</p>
+        </div>
+    {% endfor %}
+    <br>
+    <a href="/index" class="btn">Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Register</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+</head>
+<body>
+    <div class="area">
+        <!-- Animated Background -->
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+
+        <div class="container d-flex justify-content-center align-items-center vh-100">
+            <div class="row shadow-lg rounded overflow-hidden" style="width: 800px;">
+                <!-- Login Section -->
+                <div class="col-md-6 p-5 bg-white">
+                    <h2 class="mb-4 font-weight-bold">Login</h2>
+                    <p class="text-muted">
+                        Don't Have an Account? Create your Account
+                        <a href="{{ url_for('register') }}" class="ml-1">Register !</a>
+                    </p>
+                    <form action="{{ url_for('login') }}" method="POST">
+                        <div class="form-group position-relative">
+                            <i class="fas fa-envelope input-icon"></i>
+                            <input type="email" class="form-control" placeholder="Email" name="email" required>
+                        </div>
+                        <div class="form-group position-relative">
+                            <i class="fas fa-lock input-icon"></i>
+                            <input type="password" class="form-control" id="password" placeholder="Password" name="password" required>
+                            <!-- Password toggle button -->
+                            <span class="password-toggle" onclick="togglePassword(event)">👁️</span>
+                        </div>
+
+                        <!-- Display Flash Messages -->
+                        {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            <div class="alert alert-danger">
+                                {% for category, message in messages %}
+                                    <p>{{ message }}</p>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        {% endwith %}
+
+                        <a href="{{ url_for('forgot_password') }}" class="small">Forgot Password?</a>
+                        <button type="submit" class="btn btn-primary btn-block mt-3">Sign In</button>
+                    </form>
+                </div>
+                <!-- Register Section (Right side) -->
+                <div class="col-md-6 bg-purple">
+                    <h2 class="font-weight-bold">Welcome to Our App!</h2>
+                    <img src="https://i.ibb.co/XzPK5Vj/create-a-flat-vector-illustrative-style-abstract-c-eu-YGb5a6-RGe8-Az-Q95-Gy-XGA-7u-KDYCu4-TFa-Hqu76.jpg" alt="Your Logo" class="img-fluid mb-4" style="max-width: 310px;">
+                    <!-- You can add a logo or any other content here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for toggling password visibility -->
+    <script>
+        function togglePassword(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const passwordField = document.getElementById('password');
+            const passwordToggle = document.querySelector('.password-toggle');
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                passwordToggle.textContent = '🙈'; // Icon changes to "hide"
+            } else {
+                passwordField.type = 'password';
+                passwordToggle.textContent = '👁️'; // Icon changes to "show"
+            }
+        }
+    </script>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

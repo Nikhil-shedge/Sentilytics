@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <!-- Stars container -->
+    <div class="stars"></div>
+
+    <div class="dashboard-container">
+        <!-- Logout Button -->
+        <div class="logout-section">
+            <button onclick="window.location.href='/logout'" class="btn logout-btn">Logout</button>
+        </div>
+
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>Dashboard</h1>
+            <p>Manage your sentiment analysis tools effortlessly</p>
+        </div>
+
+        <!-- Cards -->
+        <div class="dashboard-cards">
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <div class="card-title">Live Sentiment Analysis</div>
+                <a href="{{ url_for('live_sentiment') }}">Go to Live Sentiment</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">😊</div>
+                <div class="card-title">Emotional Sentiment Analysis</div>
+                <a href="{{ url_for('emotional_sentiment') }}">Go to Emotional Sentiment</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛒</div>
+                <div class="card-title">Product Sentiment Analysis</div>
+                <a href="{{ url_for('product_sentiment') }}">Go to Product Sentiment</a>
+            </div>
+            <div class="card">
+                <div class="card-icon">🗂️</div>
+                <div class="card-title">All file sentiment Analysis</div>
+                <a href="{{ url_for('all_file') }}">Go to All file Sentiment </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.0.7/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        // JavaScript to dynamically create stars and apply random positioning
+        const starsContainer = document.querySelector('.stars');
+
+        // Create 50 stars (you can adjust the number)
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            
+            // Randomize horizontal position (left) as a percentage of the screen width
+            const randomX = Math.random() * 100;
+            // Optionally randomize vertical position (top) as well, here it's a random percentage of height
+            const randomY = Math.random() * 100;
+            
+            // Set custom properties for each star
+            star.style.setProperty('--random-x', randomX);
+            star.style.setProperty('--random-y', randomY);
+            star.style.setProperty('--i', i + 1); // Set an index for animation delays
+
+            // Append the star to the container
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>

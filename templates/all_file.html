@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/all_file.css') }}">
+    
+</head>
+<body>
+    <!-- Logout Button -->
+    <a href="/logout" class="btn logout-btn">Logout</a>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <h1 class="text-center">File Sentiment Analysis</h1>
+        <hr>
+
+        <div class="row g-4">
+            <!-- Excel File Upload -->
+            <div class="col-md-4">
+                <div class="card text-center p-4">
+                    <h3 class="card-title text-primary">Excel File</h3>
+                    <p class="card-text">Upload an Excel file to perform sentiment analysis on its data.</p>
+                    <form action="/upload/excel" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <input type="file" name="file" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Upload Excel</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- CSV File Upload -->
+            <div class="col-md-4">
+                <div class="card text-center p-4">
+                    <h3 class="card-title text-success">CSV File</h3>
+                    <p class="card-text">Upload a CSV file to analyze the sentiment in its content.</p>
+                    <form action="/upload/csv" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <input type="file" name="file" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Upload CSV</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TXT File Upload -->
+            <div class="col-md-4">
+                <div class="card text-center p-4">
+                    <h3 class="card-title text-warning">Text File</h3>
+                    <p class="card-text">Upload a text file for sentiment analysis of its contents.</p>
+                    <form action="/upload/txt" method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <input type="file" name="file" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Upload TXT</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        &copy; 2025 Sentiment Analysis Platform. All rights reserved.
+    </footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

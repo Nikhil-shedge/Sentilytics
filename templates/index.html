@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+</head>
+<body>
+    <header class="d-flex justify-content-between align-items-center">
+        <h1>Sentiment Analysis</h1>
+        <button onclick="window.location.href='/logout'" class="btn logout-btn">Logout</button>
+    </header>
+
+    <div class="container">
+        <!-- YouTube Sentiment Analysis -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Analyze YouTube Comments</h2>
+                <form action="/youtube_sentiment" method="post">
+                    <div class="mb-3">
+                        <label for="videoId" class="form-label">Enter YouTube Video ID:</label>
+                        <input type="text" id="videoId" name="videoId" class="form-control" placeholder="e.g., dQw4w9WgXcQ" required>
+                        {% if error_message %}
+                            <div class="alert alert-danger mt-2">{{ error_message }}</div>
+                        {% endif %}
+                    </div>
+                    <button type="submit" class="btn btn-success">Analyze YouTube Comments</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Amazon Reviews Analysis -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Analyze Amazon Reviews</h2>
+                <form action="/amazon_sentiment" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Upload Excel File (.xlsx):</label>
+                        <input type="file" id="file" name="file" class="form-control" accept=".xlsx" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Analyze Amazon Reviews</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- WhatsApp Messages Analysis -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h2 class="card-title">Analyze WhatsApp Messages</h2>
+                <form action="/whatsapp_sentiment" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Upload Text File (.txt):</label>
+                        <input type="file" id="file" name="file" class="form-control" accept=".txt" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">Analyze WhatsApp Messages</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Sentiment Analysis Platform. All rights reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis Results</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        h1 {
+            font-weight: bold;
+            color: #343a40;
+            margin-bottom: 1.5rem;
+        }
+        .table-container {
+            background: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+        }
+        .btn {
+            border-radius: 0.5rem;
+        }
+        .badge {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <h1 class="text-center">Sentiment Analysis Results</h1>
+        <div class="table-container">
+            <table class="table table-striped table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th scope="col">Text</th>
+                        <th scope="col">Sentiment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sentiment in sentiments %}
+                    <tr>
+                        <td>{{ sentiment.text }}</td>
+                        <td>
+                            <span class="badge {% if sentiment.sentiment == 'Positive' %}bg-success{% elif sentiment.sentiment == 'Negative' %}bg-danger{% else %}bg-secondary{% endif %}">
+                                {{ sentiment.sentiment }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="text-center mt-4">
+            <a href="/Product_sentiment" class="btn btn-primary">Go Back</a>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

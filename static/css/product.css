@@ -1,0 +1,102 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #2c3e50, #34495e);
+    color: #fff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* Main Container */
+.container {
+    max-width: 800px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: #333;
+    padding: 2rem;
+    margin: 2rem auto;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #2c3e50;
+}
+
+.btn {
+    border-radius: 0.5rem;
+}
+
+.logout-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+    background-color:  #257180 !important;
+    color: #fff;
+    border: 2px solid #fff !important;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.logout-btn:hover {
+    background-color:  #1d5c66 !important;
+    color: white;
+}
+
+hr {
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.textarea {
+    height: 120px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .container {
+        margin: 1rem;
+        padding: 1.5rem;
+    }
+}
+    /* Update buttons with the new color */
+    .btn {
+        background-color: #27ae60; /* Apply the desired color */
+        color: white; /* Ensure the text is readable */
+        border: none; /* Remove borders for a clean look */
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        padding: 10px 20px;
+        transition: background-color 0.3s ease, transform 0.2s ease; /* Add some hover effects */
+    }
+
+    .btn:hover {
+        background-color: #219150; /* Slightly darker shade on hover */
+        transform: translateY(-2px); /* Subtle lift effect */
+    }
+
+    .btn:active {
+        transform: translateY(0); /* Reset when clicked */
+    }
+

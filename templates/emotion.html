@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/emotion.css') }}">
+
+    <title>Emotional Sentiment Analysis</title>
+    
+</head>
+<body>
+    <header>
+        <h2>Emotional Sentiment Analysis</h2>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </header>
+
+    <div class="container">
+        <h1>Analyze Your Comment</h1>
+        <form action="/analyze" method="post">
+            <div class="form-group">
+                <label for="comment" style="font-size: 1.2rem; font-weight: 500;">Enter Comment:</label>
+                <input type="text" id="comment" name="comment" placeholder="Type something..." required>
+            </div>
+            <button type="submit" class="btn">Analyze</button>
+        </form>
+
+        <!-- Display Result -->
+        {% if sentiment %}
+        <div class="result">
+            {% if sentiment == "Positive" %}
+                <p class="emoji">😊</p>
+                <p>Positive Sentiment</p>
+            {% elif sentiment == "Neutral" %}
+                <p class="emoji">😐</p>
+                <p>Neutral Sentiment</p>
+            {% else %}
+                <p class="emoji">😢</p>
+                <p>Negative Sentiment</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+    <footer>
+        &copy; 2025 Sentiment Analysis Platform. All rights reserved.
+    </footer>
+
+    <script>
+        function logout() {
+            window.location.href = "/logout"; // Redirect to the logout endpoint
+        }
+    </script>
+</body>
+</html>

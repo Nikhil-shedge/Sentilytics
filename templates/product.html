@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analysis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/product.css') }}">
+
+</head>
+<body>
+    <!-- Logout Button -->
+    <a href="/logout" class="btn logout-btn">Logout</a>
+
+    <div class="container">
+        <h1>Welcome to Sentiment Analysis</h1>
+
+        <!-- Upload Excel File -->
+        <div class="mb-4">
+            <h3>Upload Excel File</h3>
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="file" class="form-label">Select Excel File</label>
+                    <input type="file" name="file" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Upload and Analyze</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <!-- Save User Data -->
+        <div class="mb-4">
+            <h3>Save User Feedback</h3>
+            <form action="/save" method="post">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="product" class="form-label">Product</label>
+                    <input type="text" name="product" class="form-control" placeholder="Enter product name" required>
+                </div>
+                <div class="mb-3">
+                    <label for="comment" class="form-label">Comment</label>
+                    <textarea name="comment" class="form-control textarea" placeholder="Write your comment here..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Save Feedback</button>
+            </form>
+        </div>
+
+        <hr>
+
+        <!-- Export Data -->
+        <div>
+            <h3>Export Data</h3>
+            <form action="/export" method="get">
+                <button type="submit" class="btn btn-success w-100">Export Data to Excel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
