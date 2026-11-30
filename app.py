@@ -191,7 +191,8 @@ def dashboard():
     return render_template('dashboard.html')
 
 # Initialize YouTube API client
-youtube = build('youtube', 'v3', developerKey=os.environ.get('YOUTUBE_API_KEY'))
+youtube_api_key = os.environ.get('YOUTUBE_API_KEY')
+youtube = build('youtube', 'v3', developerKey=youtube_api_key) if youtube_api_key else None
 analyzer = SentimentIntensityAnalyzer()
 
 @app.route('/forgot_password', methods=['GET', 'POST'])
@@ -239,6 +240,10 @@ def index():
 def youtube_sentiment():
     video_id = request.form['videoId']
     error_message = None
+
+    if youtube is None:
+        error_message = "YouTube analysis is unavailable. Set the YOUTUBE_API_KEY environment variable to enable it."
+        return render_template('index.html', error_message=error_message)
 
     try:
         comments = get_youtube_comments(video_id)

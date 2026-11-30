@@ -37,7 +37,7 @@ The app creates `users.xlsx`, `sentiments.xlsx`, and the `uploads/` folder as ne
 
 ## External service setup
 
-YouTube analysis requires a YouTube Data API key. Password-reset emails require Gmail SMTP credentials. Configure them as environment variables in the PowerShell window before starting the app:
+The app runs without external credentials; only YouTube analysis requires a YouTube Data API key, and password-reset emails require Gmail SMTP credentials. Configure the relevant values as environment variables in the PowerShell window before starting the app:
 
 ```powershell
 $env:FLASK_SECRET_KEY = "your-long-random-secret"
